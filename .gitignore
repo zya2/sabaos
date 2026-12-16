@@ -1,0 +1,23 @@
+# Rust build output
+/target/
+
+# SabaOS build tree: downloaded Alpine packages, rootfs, disk
+# images, update packages, test work dirs and logs
+/build/
+
+# Python
+__pycache__/
+*.pyc
+
+# Disk images / release zips (published as GitHub Release assets)
+/*.img
+/*.img.gz
+/*.zip
+
+# OVMF firmware binaries (bundled only in the Windows starter zip)
+OVMF*.fd
+*.fd
+
+# Local test artifacts
+*.ppm
+*.log

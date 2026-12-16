@@ -1,0 +1,35 @@
+[package]
+name = "sabaos"
+version = "0.7.0"
+edition = "2021"
+description = "Web-server-only custom OS userland: PID 1 init + HTTP/HTTPS server + real PHP via FastCGI/CGI"
+license = "MIT"
+
+# Everything except TLS is std-only + direct libc FFI (src/sys.rs).
+# TLS (v0.5.0) uses rustls with the ring provider: production TLS
+# correctness (handshake, cipher suites, cert parsing) is not
+# something to hand-roll. rcgen generates the self-signed cert,
+# x509-parser reads imported certs, sha2 computes fingerprints.
+# ring needs a C compiler for the musl target; build.py arranges
+# clang + musl headers (see build_rust_binary there).
+[dependencies]
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+# ring directly: ACME account key ES256 JWS signing (src/acme.rs).
+ring = "0.17"
+# Mozilla root store for the ACME HTTPS client (Let's Encrypt API).
+webpki-roots = "0.26"
+rustls-pki-types = "1"
+rcgen = "0.14"
+x509-parser = "0.16"
+sha2 = "0.10"
+time = "0.3"
+# gzip response compression (v0.7.0): pure-Rust miniz backend so the
+# static musl binary stays self-contained (no zlib C library).
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[profile.release]
+opt-level = 2
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
