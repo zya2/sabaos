@@ -1,0 +1,46 @@
+# SabaOS CI build — copy this file to .github/workflows/ci-build.yml
+# via the GitHub Web UI (the connector cannot create workflow files).
+#
+# NOTE: this workflow has not been verified on GitHub Actions yet.
+# It mirrors the local build: build.py downloads Alpine packages and
+# crates, so network access is required. The Windows starter zip in
+# CI will not bundle OVMF unless the runner provides it (the build
+# prints a warning in that case); the disk image and update package
+# are unaffected.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 clang dosfstools mtools e2fsprogs ovmf
+
+      - name: Install Rust (stable + musl target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+
+      - name: Build image + starter + update package
+        run: python3 build.py --zip
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sabaos-build
+          path: |
+            build/sabaos-*.img
+            ../sabaos-*.img.gz
+            ../sabaos-*-qemu-windows.zip
+            ../sabaos-*-update.zip
+          if-no-files-found: error
