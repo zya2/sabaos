@@ -1,10 +1,10 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title SabaOS v0.7.0 (QEMU)
+title SabaOS v0.7.1 (QEMU)
 
 echo ==================================================
-echo  SabaOS v0.7.0 - web server only OS
+echo  SabaOS v0.7.1 - web server only OS
 echo ==================================================
 echo.
 
@@ -27,7 +27,7 @@ if not defined QEMU (
 )
 
 rem --- The disk image is the whole OS disk (boot + www + data) ---
-set "IMG=sabaos-v0.7.0.img"
+set "IMG=sabaos-v0.7.1.img"
 if not exist "%IMG%" (
     echo ERROR: %IMG% is missing. Keep this .bat next to the .img file.
     pause
