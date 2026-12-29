@@ -1,7 +1,13 @@
 # SabaOS CI build — copy this file to .github/workflows/ci-build.yml
 # via the GitHub Web UI (the connector cannot create workflow files).
 #
-# NOTE: this workflow has not been verified on GitHub Actions yet.
+# NOTE: first verified on GitHub Actions 2026-12-16 (run #1): the
+# build step passed, but Upload artifacts failed. build.py --zip
+# writes the deliverables next to the project directory, i.e. one
+# level above the CI workspace, and upload-artifact does not pick
+# up the ../ paths; the raw .img is also ~770 MiB and redundant
+# with the .img.gz. So the workflow stages only the compressed
+# deliverables into dist/ inside the workspace and uploads those.
 # It mirrors the local build: build.py downloads Alpine packages and
 # crates, so network access is required. The Windows starter zip in
 # CI will not bundle OVMF unless the runner provides it (the build
@@ -34,13 +40,21 @@ jobs:
       - name: Build image + starter + update package
         run: python3 build.py --zip
 
+      # build.py --zip puts the deliverables in the parent of the
+      # workspace; stage the compressed ones inside the workspace
+      # so upload-artifact can find them (../ paths failed in run
+      # #1). The raw .img stays out: ~770 MiB, same content as the
+      # .img.gz.
+      - name: Stage artifacts
+        run: |
+          mkdir -p dist
+          cp ../sabaos-*.img.gz ../sabaos-*-qemu-windows.zip \
+             ../sabaos-*-update.zip dist/
+          ls -lh dist/
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: sabaos-build
-          path: |
-            build/sabaos-*.img
-            ../sabaos-*.img.gz
-            ../sabaos-*-qemu-windows.zip
-            ../sabaos-*-update.zip
+          path: dist/
           if-no-files-found: error
