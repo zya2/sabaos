@@ -14,7 +14,7 @@ entry serves HTTP with the text console only.
 Saves the dashboard screenshot to docs/gui-screen.png.
 
 Usage: python3 scripts/test-gui.py [--port 18081]
-       [--image build/sabaos-v0.7.0.img]
+       [--image build/sabaos-v0.7.1.img]
 Requires the disk image, qemu-system-x86_64, OVMF, mtools, Pillow.
 """
 
@@ -39,7 +39,7 @@ def arg(name: str, default: str) -> str:
 
 
 PORT = int(arg("--port", "18081"))
-IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.0.img")))
+IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.1.img")))
 ESP_OFFSET = 1 * 1024 * 1024
 
 results: list[tuple[str, bool, str]] = []

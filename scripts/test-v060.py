@@ -20,7 +20,7 @@ Real Let's Encrypt issuance is NOT tested here (no public domain /
 port 80); the mock exercises the same client code path end to end.
 Staging-first guidance is in README.md.
 
-Usage: python3 scripts/test-v060.py [--image build/sabaos-v0.7.0.img]
+Usage: python3 scripts/test-v060.py [--image build/sabaos-v0.7.1.img]
 Requires: qemu-system-x86_64, OVMF, openssl, Pillow (screenshots).
 """
 
@@ -53,7 +53,7 @@ def arg(name: str, default: str) -> str:
 SITE_PORT = int(arg("--site-port", "18100"))
 ADMIN_PORT = int(arg("--admin-port", "18101"))
 HTTPS_PORT = int(arg("--https-port", "18102"))
-IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.0.img")))
+IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.1.img")))
 
 results: list[tuple[str, bool, str]] = []
 
@@ -660,7 +660,7 @@ def phase_a(tmp: Path, mock: MockAcme):
     try:
         status, data = wait_site(proc, serial)
         body = data.decode("utf-8", "replace")
-        check("A default site 200 + version", status == 200 and "SabaOS v0.7.0" in body,
+        check("A default site 200 + version", status == 200 and "SabaOS v0.7.1" in body,
               f"status={status}")
 
         # Admin HTTPS: plain HTTP redirects, login cookie is Secure.

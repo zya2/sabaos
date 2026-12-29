@@ -12,7 +12,7 @@ Two boots of the SAME disk image copy:
           session invalid.
 
 Usage: python3 scripts/test-admin.py [--site-port 18082]
-       [--admin-port 18083] [--image build/sabaos-v0.7.0.img]
+       [--admin-port 18083] [--image build/sabaos-v0.7.1.img]
        [--save-html docs/admin.html]
 """
 
@@ -38,7 +38,7 @@ def arg(name: str, default: str) -> str:
 
 SITE_PORT = int(arg("--site-port", "18082"))
 ADMIN_PORT = int(arg("--admin-port", "18083"))
-IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.0.img")))
+IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.1.img")))
 SAVE_HTML = arg("--save-html", "")
 
 results: list[tuple[str, bool, str]] = []

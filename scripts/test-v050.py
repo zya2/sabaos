@@ -12,7 +12,7 @@ Two boots of the SAME disk image copy:
   boot 2: settings + certificate persist, site answers on the new
           HTTP port only.
 
-Usage: python3 scripts/test-v050.py [--image build/sabaos-v0.7.0.img]
+Usage: python3 scripts/test-v050.py [--image build/sabaos-v0.7.1.img]
 Benchmark environment is QEMU TCG (software emulation); numbers are
 relative CGI-vs-FastCGI on the same emulated machine, not real-hardware
 performance.
@@ -46,7 +46,7 @@ SITE_PORT = int(arg("--site-port", "18090"))
 ADMIN_PORT = int(arg("--admin-port", "18091"))
 HTTPS_PORT = int(arg("--https-port", "18092"))
 ALT_SITE_PORT = int(arg("--alt-site-port", "18093"))  # -> guest 8088
-IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.0.img")))
+IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.1.img")))
 
 results: list[tuple[str, bool, str]] = []
 

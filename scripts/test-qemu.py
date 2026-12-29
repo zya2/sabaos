@@ -13,7 +13,7 @@ v0.3.2 checks, over two boots of the SAME disk image copy:
 
 Usage: python3 scripts/test-qemu.py [--port 18080] [--nic e1000]
        [--storage virtio|sata|usb|ide] [--machine pc|q35]
-       [--entry default|fallback] [--image build/sabaos-v0.7.0.img]
+       [--entry default|fallback] [--image build/sabaos-v0.7.1.img]
 Defaults match the shipped Windows starter (UEFI, -machine pc, virtio
 disk + virtio-net, normal boot entry without noapic).
 Requires the disk image (run build.py first), qemu-system-x86_64,
@@ -43,7 +43,7 @@ NIC = arg("--nic", "virtio-net-pci")
 STORAGE = arg("--storage", "virtio")
 MACHINE = arg("--machine", "pc")
 ENTRY = arg("--entry", "default")
-IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.0.img")))
+IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.1.img")))
 
 # Partition offsets in the disk image (mirror build.py layout).
 ESP_OFFSET = 1 * 1024 * 1024

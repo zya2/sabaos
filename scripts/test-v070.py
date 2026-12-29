@@ -22,8 +22,8 @@
            v0.7.0 on. This phase tests the layout migration honestly.
   Phase E: GUI 統計/アップデート pages via tree clicks + screenshots.
 
-Usage: python3 scripts/test-v070.py [--image build/sabaos-v0.7.0.img]
-       [--update-zip build/sabaos-v0.7.0-update.zip]
+Usage: python3 scripts/test-v070.py [--image build/sabaos-v0.7.1.img]
+       [--update-zip build/sabaos-v0.7.1-update.zip]
 Requires: qemu-system-x86_64, OVMF, mtools, Pillow (screenshots).
 """
 
@@ -54,8 +54,8 @@ def arg(name: str, default: str) -> str:
 SITE_PORT = int(arg("--site-port", "18200"))
 ADMIN_PORT = int(arg("--admin-port", "18201"))
 HTTPS_PORT = int(arg("--https-port", "18202"))
-IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.0.img")))
-UPDATE_ZIP = Path(arg("--update-zip", str(ROOT / "build/sabaos-v0.7.0-update.zip")))
+IMAGE = Path(arg("--image", str(ROOT / "build/sabaos-v0.7.1.img")))
+UPDATE_ZIP = Path(arg("--update-zip", str(ROOT / "build/sabaos-v0.7.1-update.zip")))
 
 results: list[tuple[str, bool, str]] = []
 
@@ -799,7 +799,7 @@ def phase_c(tmp: Path):
         admin = admin_login(serial)
         text = update_page_text(admin)
         check("update page shows slot A running",
-              "スロットA" in text and "v0.7.0" in text and "適用待ち" in text)
+              "スロットA" in text and "v0.7.1" in text and "適用待ち" in text)
 
         # Corrupt package rejected.
         admin.refresh_csrf("/update")
@@ -995,7 +995,7 @@ def phase_d(tmp: Path):
         text = update_page_text(admin)
         check("A/B layout after migration, old slot kept",
               "旧レイアウト" not in text and "スロットA" in text
-              and "v0.7.0" in text)
+              and "v0.7.1" in text)
     finally:
         stop(proc)
 
