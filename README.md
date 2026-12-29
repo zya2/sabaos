@@ -39,6 +39,9 @@ HTTPサーバーとして働きます。サイトの言語は本物のPHP、デ�
   PHP隔離・証明書・ファイル管理）、Let's Encrypt証明書の自動取得・
   自動更新（ACME HTTP-01）、管理画面のHTTPS化（既定ON）、
   実機インストーラー（USB起動から内蔵ディスクへインストール）
+- **v0.7.1は依存更新のみ**: Alpine v3.25 の linux-lts 7.3.8→7.3.11、
+  php85 8.5.13→8.5.14 ほか同梱パッケージと Rust クレートを更新
+  （機能変更なし。詳細は CHANGELOG.md）
 - **v0.7.0で5機能追加**: 表示高速化（gzip圧縮・keep-alive・ETag/304・
   Range 206）、統計とログ（管理画面「統計」「ログ」＋GUI統計ページ、
   永続化）、自動バックアップ（毎日03:00、フルバックアップ・復元）、
@@ -51,7 +54,7 @@ HTTPサーバーとして働きます。サイトの言語は本物のPHP、デ�
 
 ### QEMU（Windowsスターター）
 
-`sabaos-v0.7.0-qemu-windows.zip` を解凍して
+`sabaos-v0.7.1-qemu-windows.zip` を解凍して
 `run-qemu-windows.bat` をダブルクリックしてください。UEFI（同梱OVMF）で
 ディスクイメージから起動し、QEMUウィンドウにGUIダッシュボードが
 表示されます。ブラウザでは黒い画面に表示されるURLを開いてください
@@ -70,7 +73,7 @@ SabaOS画面に表示されます。GUIに大きく出る http://10.0.2.15/ は
 
 ### 実機（USBブート）
 
-1. `sabaos-v0.7.0.img`（または `.img.gz` を展開したもの）を
+1. `sabaos-v0.7.1.img`（または `.img.gz` を展開したもの）を
    Rufus / balenaEtcher / `dd` 等でUSBメモリに書き込む。
    **書き込み先USBの中身は全部消えます**。1GB以上のUSBが必要です
 2. そのUSBをPCに挿し、ブートメニュー（電源投入時に F12 / F8 / Esc 等、
@@ -347,7 +350,7 @@ Rust init の aarch64-unknown-linux-musl ビルド＋ BOOTAA64.EFI を
 
 ## PHPについて
 
-- 本物の php-cgi 8.5.13（Alpine Linux の php85-cgi パッケージ）
+- 本物の php-cgi 8.5.14（Alpine Linux の php85-cgi パッケージ）
 - 同梱拡張: bcmath, calendar, ctype, curl, dom, exif, fileinfo, iconv,
   mbstring, openssl, session, simplexml, sodium, tokenizer, xml,
   xmlreader, xmlwriter, zip（DB系拡張は意図的に入れていません）
@@ -359,7 +362,7 @@ Rust init の aarch64-unknown-linux-musl ビルド＋ BOOTAA64.EFI を
   バックプレッシャ付き。プールが起動できない場合は自動で
   従来のCGI（リクエストごとに起動）にフォールバックし、GUI/
   管理画面に警告を出します。設定でCGI/FastCGIを切り替えられます
-- OPcacheはこのphp-cgiに組み込み済み（Zend OPcache 8.5.13）で、
+- OPcacheはこのphp-cgiに組み込み済み（Zend OPcache 8.5.14）で、
   FastCGI常駐で効きます。管理画面の編集が即時反映されるよう
   `opcache.revalidate_freq=0` にしてあります。設定でON/OFF可
 - CGI環境変数は一通り渡します: `REQUEST_METHOD` `QUERY_STRING`

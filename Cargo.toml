@@ -1,6 +1,6 @@
 [package]
 name = "sabaos"
-version = "0.7.0"
+version = "0.7.1"
 edition = "2021"
 description = "Web-server-only custom OS userland: PID 1 init + HTTP/HTTPS server + real PHP via FastCGI/CGI"
 license = "MIT"

@@ -2,6 +2,21 @@
 
 SabaOS（鯖OS）のバージョン履歴です。詳しい説明は README.md を見てください。
 
+## v0.7.1 (2026-12-28)
+
+- 外部依存の定期更新（機能変更なし）:
+  - Alpine Linux v3.25: linux-lts 7.3.8-r0 → 7.3.11-r0、
+    php85-cgi ほか php85 系 8.5.13-r0 → 8.5.14-r0。その他同梱
+    パッケージ（systemd-boot、dosfstools、e2fsprogs、
+    linux-firmware-rtl_nic/tigon/bnx2、musl 等）はビルド時点の
+    v3.25 最新版を同梱。
+  - Rust クレート（互換範囲内）: flate2 1.1.11 → 1.2.0、
+    cc 1.14.0 → 1.16.0、libc 0.2.191 → 0.2.192、
+    proc-macro2 1.0.107 → 1.0.113、syn 3.0.10 → 3.0.12、
+    thiserror / thiserror-impl 2.0.21 → 2.0.26。
+    非互換の新版（sha2 0.11、webpki-roots 1.0、x509-parser 0.18）
+    はコード対応が必要なため今回は見送り。
+
 ## v0.7.0 (2026-12-16)
 
 - 表示高速化: テキスト系応答の gzip 圧縮（Accept-Encoding / Vary 対応）、
