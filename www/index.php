@@ -88,7 +88,7 @@ function h(string $s): string
 
   <footer>
     <p>このページは管理画面（https://同じアドレス:8080/ 、PINはSabaOS画面に表示。自己署名証明書のため警告が出ます）から変更できます。複数サイト・Let's Encrypt自動取得・内蔵ディスクへのインストーラーも管理画面/GUIから使えます。</p>
-    <p>SabaOS v0.7.0 — 自作Rust init＋HTTP/HTTPSサーバー / 本物のphp-cgi (FastCGI常駐) / 複数サイト・ACME・インストーラー / データベースなし</p>
+    <p>SabaOS v0.7.1 — 自作Rust init＋HTTP/HTTPSサーバー / 本物のphp-cgi (FastCGI常駐) / 複数サイト・ACME・インストーラー / データベースなし</p>
   </footer>
 </main>
 </body>
