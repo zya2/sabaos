@@ -36,7 +36,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
-pub const VERSION: &str = "0.7.0";
+pub const VERSION: &str = "0.7.1";
 const MAX_HEADER_BYTES: usize = 16 * 1024;
 const MAX_CGI_OUTPUT: usize = 32 * 1024 * 1024;
 const MAX_CONNECTIONS: usize = 64;
